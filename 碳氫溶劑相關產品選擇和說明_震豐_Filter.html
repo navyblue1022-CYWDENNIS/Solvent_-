@@ -1,0 +1,647 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.page{padding:1rem 0;font-family:var(--font-sans)}
+.tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:7px 16px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:transparent;color:var(--color-text-secondary);transition:all .15s;font-family:var(--font-sans)}
+.tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:12px}
+.sec{font-size:11px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.05em;margin:16px 0 8px;padding-bottom:4px;border-bottom:0.5px solid var(--color-border-tertiary)}
+label{font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:4px}
+input[type=number],input[type=text],select,textarea{width:100%;padding:7px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.field{margin-bottom:10px}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:500;margin:2px;white-space:nowrap}
+.b-ok{background:var(--color-background-success);color:var(--color-text-success)}
+.b-warn{background:var(--color-background-warning);color:var(--color-text-warning)}
+.b-fail{background:var(--color-background-danger);color:var(--color-text-danger)}
+.b-info{background:var(--color-background-info);color:var(--color-text-info)}
+.b-gray{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary)}
+.b-purple{background:#EEEDFE;color:#3C3489}
+.b-teal{background:#E1F5EE;color:#085041}
+button{padding:7px 16px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:transparent;color:var(--color-text-primary);font-family:var(--font-sans);transition:all .15s}
+button:hover{background:var(--color-background-secondary)}
+button.primary{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:12px}
+.prop-cell{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px}
+.prop-val{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.prop-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.crit-row{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.crit-row:last-child{border:none}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.dot-ok{background:var(--color-text-success)}
+.dot-warn{background:var(--color-text-warning)}
+.dot-fail{background:var(--color-text-danger)}
+.crit-label{font-weight:500;color:var(--color-text-primary);min-width:180px}
+.crit-note{color:var(--color-text-secondary);flex:1;line-height:1.5}
+.match-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.match-row:last-child{border:none}
+.match-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.match-detail{font-size:12px;color:var(--color-text-secondary);margin-top:2px;line-height:1.5}
+.score-bar{height:6px;border-radius:3px;background:var(--color-border-tertiary);width:80px;overflow:hidden;margin-top:4px}
+.score-fill{height:100%;border-radius:3px;background:var(--color-text-success)}
+.idea-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px;margin-bottom:10px}
+.idea-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.idea-body{font-size:12px;color:var(--color-text-secondary);line-height:1.7}
+.idea-tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+.tip-box{background:var(--color-background-info);border-radius:var(--border-radius-md);padding:10px 14px;font-size:12px;color:var(--color-text-info);margin-bottom:12px;line-height:1.6}
+.gap-legend{display:flex;gap:16px;font-size:11px;color:var(--color-text-secondary);margin-top:8px;flex-wrap:wrap}
+.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.product-detail-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.pd-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pd-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.pd-line{font-size:11px;color:var(--color-text-secondary)}
+.pd-props{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px;margin-bottom:10px}
+.pd-prop{background:var(--color-background-secondary);border-radius:6px;padding:6px 8px}
+.pd-pv{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.pd-pl{font-size:10px;color:var(--color-text-secondary);margin-top:1px}
+.pd-apps{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.diff-ok{color:var(--color-text-success)}
+.diff-warn{color:var(--color-text-warning)}
+.diff-fail{color:var(--color-text-danger)}
+</style>
+
+<div class="page">
+<div class="tip-box">歡迎使用溶劑研發工具 — 本工具整合 Shell GTL Sarasol、Eidsol 及 Isopar 系列完整規格，協助您進行新原料審查、等效替代、缺口分析與配方構想。</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('check',this)">新原料審查</button>
+  <button class="tab" onclick="switchTab('match',this)">等效替代查找</button>
+  <button class="tab" onclick="switchTab('gap',this)">產品缺口分析</button>
+  <button class="tab" onclick="switchTab('brainstorm',this)">配方構想發想</button>
+</div>
+
+<div id="panel-check" class="panel active">
+  <div class="card">
+    <div class="sec">輸入來料規格 — 可填部分項目</div>
+    <div class="row3">
+      <div class="field"><label>閃火點 (°C)</label><input type="number" id="c-flash" placeholder="例：46" step="0.5"></div>
+      <div class="field"><label>初餾點 IBP (°C)</label><input type="number" id="c-ibp" placeholder="例：170"></div>
+      <div class="field"><label>終餾點 FBP (°C)</label><input type="number" id="c-fbp" placeholder="例：190"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label>密度 @ 15°C (kg/m³)</label><input type="number" id="c-density" placeholder="例：750"></div>
+      <div class="field"><label>動黏度 (mm²/s)</label><input type="number" id="c-visc" placeholder="例：1.6" step="0.01"></div>
+      <div class="field"><label>芳香烴含量 (%)</label><input type="number" id="c-arom" placeholder="例：0.05" step="0.001"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label>硫含量 (ppm)</label><input type="number" id="c-sulph" placeholder="例：2" step="0.1"></div>
+      <div class="field"><label>苯胺點 (°C)</label><input type="number" id="c-aniline" placeholder="例：81"></div>
+      <div class="field"><label>預計用途</label><input type="text" id="c-app" placeholder="例：農藥載體"></div>
+    </div>
+    <div class="btn-row">
+      <button class="primary" onclick="runCheck()">開始審查</button>
+      <button onclick="clearCheck()">清除</button>
+    </div>
+  </div>
+  <div id="check-result" style="display:none">
+    <div class="sec">規格摘要</div>
+    <div id="check-props" class="prop-grid"></div>
+    <div class="sec">審查項目判定</div>
+    <div class="card" style="padding:8px 14px"><div id="check-criteria"></div></div>
+    <div class="sec">最接近之現有產品</div>
+    <div id="check-match"></div>
+    <div class="sec">建議後續行動</div>
+    <div class="btn-row">
+      <button onclick="askCheck1()" style="font-size:12px">詢問：還需要哪些追加測試？ ↗</button>
+      <button onclick="askCheck2()" style="font-size:12px">詢問：法規符合性確認項目 ↗</button>
+      <button onclick="askCheck3()" style="font-size:12px">詢問：與最接近產品的差異評估 ↗</button>
+    </div>
+  </div>
+</div>
+
+<div id="panel-match" class="panel">
+  <div class="card">
+    <div class="sec">選擇基準產品與比對優先屬性</div>
+    <div class="row2">
+      <div class="field">
+        <label>基準產品</label>
+        <select id="m-ref">
+          <option value="">-- 請選擇 --</option>
+          <optgroup label="Isopar 系列 (ExxonMobil)">
+            <option value="isopar-c">Isopar C</option>
+            <option value="isopar-e">Isopar E</option>
+            <option value="isopar-g">Isopar G</option>
+            <option value="isopar-h">Isopar H</option>
+            <option value="isopar-l">Isopar L</option>
+            <option value="isopar-m">Isopar M</option>
+          </optgroup>
+          <optgroup label="Eidsol 環保溶劑系列">
+            <option value="eidsol-3310c">Eidsol 3310C</option>
+            <option value="eidsol-3380e">Eidsol 3380E</option>
+            <option value="eidsol-6510f">Eidsol 6510F</option>
+            <option value="eidsol-7690g">Eidsol 7690G</option>
+            <option value="eidsol-8210h">Eidsol 8210H</option>
+            <option value="eidsol-6610l">Eidsol 6610L</option>
+            <option value="eidsol-7710m">Eidsol 7710M</option>
+          </optgroup>
+          <optgroup label="Shell GTL Sarasol 系列">
+            <option value="sarasol-light">Sarasol Light</option>
+            <option value="sarasol-40">Sarasol 40</option>
+            <option value="sarasol-85">Sarasol 85 / GTL Fluid G85</option>
+            <option value="sarasol-120">Sarasol 120</option>
+            <option value="sarasol-heavy">Sarasol Heavy</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field">
+        <label>優先比對屬性</label>
+        <select id="m-priority">
+          <option value="flash">閃火點（安全法規）</option>
+          <option value="visc">動黏度（製程需求）</option>
+          <option value="density">密度（配方重量）</option>
+          <option value="boiling">沸程範圍（揮發控制）</option>
+          <option value="arom">芳香烴含量（環保/毒理）</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="primary" onclick="runMatch()">查找等效替代</button>
+    </div>
+  </div>
+  <div id="match-result" style="display:none">
+    <div class="sec">基準產品規格</div>
+    <div id="match-ref-props" class="prop-grid"></div>
+    <div id="match-ref-detail"></div>
+    <div class="sec">替代候選排名（相似度由高至低）</div>
+    <div class="card" style="padding:8px 14px"><div id="match-list"></div></div>
+    <div id="match-btns" class="btn-row"></div>
+  </div>
+</div>
+
+<div id="panel-gap" class="panel">
+  <div class="card">
+    <div class="sec">閃火點覆蓋分佈圖</div>
+    <div id="gap-chart" style="position:relative;height:100px"></div>
+    <div class="gap-legend">
+      <span><span class="legend-dot" style="background:#378ADD"></span>Shell GTL Sarasol</span>
+      <span><span class="legend-dot" style="background:#1D9E75"></span>Eidsol</span>
+      <span><span class="legend-dot" style="background:#E24B4A"></span>Isopar</span>
+      <span><span class="legend-dot" style="background:#EF9F27;opacity:.5"></span>未覆蓋缺口</span>
+    </div>
+  </div>
+  <div class="sec">發現的產品缺口與開發機會</div>
+  <div id="gap-list"></div>
+  <div class="sec">研發問題建議</div>
+  <div class="btn-row" style="flex-wrap:wrap">
+    <button onclick="sendPrompt('針對閃火點23–40°C的低芳香烴、可生物降解溶劑缺口，有哪些可行的新產品開發方向？請從GTL合成石蠟技術角度分析。')" style="font-size:12px">探討 23–40°C 缺口機會 ↗</button>
+    <button onclick="sendPrompt('在化妝品與個人護理應用中，目前GTL及Eidsol系列有哪些不足？需要什麼閃火點與黏度規格的新品？')" style="font-size:12px">化妝品應用缺口 ↗</button>
+    <button onclick="sendPrompt('Sarasol Light與Sarasol 40以不同比例混合，可以實現哪些中間閃火點與黏度組合？請列出建議的混合比例表。')" style="font-size:12px">混合比例估算 ↗</button>
+    <button onclick="sendPrompt('目前三個品牌系列中，有哪些可用於食品接觸或醫藥相鄰用途的候選產品？需要哪些額外認證？')" style="font-size:12px">食品/醫藥接觸應用 ↗</button>
+  </div>
+</div>
+
+<div id="panel-brainstorm" class="panel">
+  <div class="card">
+    <div class="sec">選擇目標應用與關鍵限制條件</div>
+    <div class="row2">
+      <div class="field">
+        <label>目標應用領域</label>
+        <select id="bs-app">
+          <option value="agro">農藥 / 作物保護載體</option>
+          <option value="cosmetics">化妝品 / 個人護理</option>
+          <option value="metalworking">金屬加工液</option>
+          <option value="drilling">鑽井液 / 油田</option>
+          <option value="printing">印刷油墨</option>
+          <option value="cleaning">工業清洗</option>
+          <option value="adhesive">膠黏劑 / 密封劑</option>
+          <option value="rubber">橡膠 / 聚合物加工</option>
+          <option value="food">食品接觸 / 醫藥相鄰</option>
+          <option value="candle">蠟燭 / 燈油燃料</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>關鍵限制條件</label>
+        <select id="bs-constraint">
+          <option value="flash60">法規：閃火點需 > 60°C</option>
+          <option value="bio">永續：需可生物降解</option>
+          <option value="arom">健康：芳香烴 < 0.01%</option>
+          <option value="visc">製程：低黏度 < 1.5 mm²/s</option>
+          <option value="flash100">安全：閃火點 > 100°C</option>
+          <option value="cost">成本：優先最低成本等效品</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="primary" onclick="runBrainstorm()">產生配方構想</button>
+    </div>
+  </div>
+  <div id="brainstorm-result" style="display:none">
+    <div class="sec">配方構想與產品建議</div>
+    <div id="brainstorm-cards"></div>
+    <div class="sec">深度研發問題</div>
+    <div id="brainstorm-prompts" class="btn-row" style="flex-wrap:wrap"></div>
+  </div>
+</div>
+</div>
+
+<script>
+const DB = {
+  "isopar-c":     {name:"Isopar C",      line:"Isopar",    lineC:"Isopar 系列", flash:-2,  ibp:99,  fbp:104, density:699, visc:0.68, arom:0.001, sulph:1,  aniline:79,  bio:false, apps:"噴霧劑推進劑、電子精密清洗、快乾溶劑"},
+  "isopar-e":     {name:"Isopar E",      line:"Isopar",    lineC:"Isopar 系列", flash:7,   ibp:115, fbp:140, density:723, visc:0.80, arom:0.002, sulph:1,  aniline:73,  bio:false, apps:"乾洗溶劑、膠黏劑稀釋、油墨溶劑"},
+  "isopar-g":     {name:"Isopar G",      line:"Isopar",    lineC:"Isopar 系列", flash:44,  ibp:162, fbp:177, density:746, visc:1.13, arom:0.001, sulph:1,  aniline:77,  bio:false, apps:"農藥乳化劑載體、塗料溶劑、金屬清洗"},
+  "isopar-h":     {name:"Isopar H",      line:"Isopar",    lineC:"Isopar 系列", flash:60,  ibp:181, fbp:193, density:761, visc:1.48, arom:0.001, sulph:1,  aniline:81,  bio:false, apps:"金屬加工液、橡膠/塑膠加工、印刷油墨"},
+  "isopar-l":     {name:"Isopar L",      line:"Isopar",    lineC:"Isopar 系列", flash:66,  ibp:185, fbp:198, density:764, visc:1.59, arom:0.010, sulph:1,  aniline:81,  bio:false, apps:"鑽井液、印刷油墨、蠟製品"},
+  "isopar-m":     {name:"Isopar M",      line:"Isopar",    lineC:"Isopar 系列", flash:97,  ibp:227, fbp:254, density:790, visc:3.85, arom:0.010, sulph:1,  aniline:90,  bio:false, apps:"製程油、潤滑添加劑、蠟/拋光劑"},
+  "eidsol-3310c": {name:"Eidsol 3310C",  line:"Eidsol",    lineC:"Eidsol 環保系列", flash:-10, ibp:85,  fbp:112, density:702, visc:0.71, arom:0.10,  sulph:1,  aniline:84,  bio:true,  apps:"噴霧劑載體、電子清洗、快揮發溶劑"},
+  "eidsol-3380e": {name:"Eidsol 3380E",  line:"Eidsol",    lineC:"Eidsol 環保系列", flash:5,   ibp:114, fbp:140, density:725, visc:0.93, arom:0.02,  sulph:1,  aniline:72,  bio:true,  apps:"油墨稀釋劑、膠黏劑溶劑、金屬清洗"},
+  "eidsol-6510f": {name:"Eidsol 6510F",  line:"Eidsol",    lineC:"Eidsol 環保系列", flash:26,  ibp:130, fbp:165, density:740, visc:1.02, arom:0.02,  sulph:1,  aniline:77.6,bio:true,  apps:"塗料溶劑、農藥稀釋劑、精密金屬清洗"},
+  "eidsol-7690g": {name:"Eidsol 7690G",  line:"Eidsol",    lineC:"Eidsol 環保系列", flash:46,  ibp:170, fbp:190, density:751, visc:1.60, arom:0.02,  sulph:1,  aniline:84,  bio:true,  apps:"金屬加工液、農藥乳化載體、橡膠加工"},
+  "eidsol-8210h": {name:"Eidsol 8210H",  line:"Eidsol",    lineC:"Eidsol 環保系列", flash:58.5,ibp:170, fbp:215, density:760, visc:1.80, arom:0.01,  sulph:1,  aniline:81,  bio:true,  apps:"工業清洗、鑽井添加劑、金屬去脂"},
+  "eidsol-6610l": {name:"Eidsol 6610L",  line:"Eidsol",    lineC:"Eidsol 環保系列", flash:64,  ibp:182, fbp:204, density:764, visc:2.10, arom:0.01,  sulph:1,  aniline:81,  bio:true,  apps:"印刷油墨、蠟製品加工、表面塗料"},
+  "eidsol-7710m": {name:"Eidsol 7710M",  line:"Eidsol",    lineC:"Eidsol 環保系列", flash:98,  ibp:205, fbp:270, density:786, visc:3.85, arom:0.01,  sulph:1,  aniline:87,  bio:true,  apps:"製程油、潤滑添加劑、模具脫模劑"},
+  "sarasol-light":{name:"Sarasol Light", line:"Shell GTL", lineC:"Shell GTL 系列", flash:0,   ibp:40,  fbp:160, density:680, visc:0.80, arom:0.10,  sulph:3,  aniline:null,bio:true,  apps:"清洗溶劑、噴霧載體、金屬去脂"},
+  "sarasol-40":   {name:"Sarasol 40",    line:"Shell GTL", lineC:"Shell GTL 系列", flash:42,  ibp:157, fbp:193, density:741, visc:1.00, arom:0.10,  sulph:1,  aniline:74.6,bio:true,  apps:"農藥乳化載體、金屬加工液、家用清潔品、印刷油墨"},
+  "sarasol-85":   {name:"Sarasol 85",    line:"Shell GTL", lineC:"Shell GTL 系列", flash:89,  ibp:210, fbp:330, density:780, visc:2.70, arom:0.10,  sulph:3,  aniline:95,  bio:true,  apps:"燈油/蠟燭燃料、工業清洗、紡織加工、鑽井液基礎油"},
+  "sarasol-120":  {name:"Sarasol 120",   line:"Shell GTL", lineC:"Shell GTL 系列", flash:122, ibp:254, fbp:294, density:775, visc:2.69, arom:0.10,  sulph:3,  aniline:null,bio:true,  apps:"高閃火點清洗劑、化妝品載體、橡膠加工、燃料"},
+  "sarasol-heavy":{name:"Sarasol Heavy", line:"Shell GTL", lineC:"Shell GTL 系列", flash:200, ibp:330, fbp:515, density:820, visc:12,   arom:0.10,  sulph:3,  aniline:null,bio:false, apps:"高溫潤滑劑、製程油、模具脫模劑、電纜填充油"}
+};
+
+const LINE_COLOR={"Shell GTL":"#378ADD","Eidsol":"#1D9E75","Isopar":"#E24B4A"};
+const LINE_BADGE={"Shell GTL":"b-info","Eidsol":"b-teal","Isopar":"b-fail"};
+
+function switchTab(t,el){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-'+t).classList.add('active');
+  if(t==='gap') renderGap();
+}
+
+function propCell(val,label){return `<div class="prop-cell"><div class="prop-val">${val}</div><div class="prop-lbl">${label}</div></div>`;}
+
+function productDetailCard(p){
+  const bc=LINE_BADGE[p.line]||'b-gray';
+  const bioTag=p.bio?'<span class="badge b-ok">可生物降解</span>':'<span class="badge b-gray">生物降解未標示</span>';
+  const flashClass=p.flash>=100?'b-ok':p.flash>=60?'b-ok':p.flash>=23?'b-warn':'b-fail';
+  const flashLabel=p.flash>=100?'高閃火點':p.flash>=60?'安全等級':p.flash>=23?'可燃':'易燃';
+  return `<div class="product-detail-card">
+    <div class="pd-header">
+      <span class="badge ${bc}">${p.lineC}</span>
+      <div><div class="pd-name">${p.name}</div><div class="pd-line">${flashLabel} · ${p.line}</div></div>
+      ${bioTag}
+      <span class="badge ${flashClass}" style="margin-left:auto">閃火點 ${p.flash}°C</span>
+    </div>
+    <div class="pd-props">
+      ${propCell(p.ibp+'°C','初餾點')}
+      ${propCell(p.fbp+'°C','終餾點')}
+      ${propCell(p.density+' kg/m³','密度')}
+      ${propCell(p.visc+' mm²/s','動黏度')}
+      ${propCell(p.arom+'%','芳香烴')}
+      ${propCell(p.sulph+' ppm','硫含量')}
+      ${p.aniline?propCell(p.aniline+'°C','苯胺點'):''}
+    </div>
+    <div class="pd-apps"><span style="font-weight:500;color:var(--color-text-primary)">建議用途：</span>${p.apps}</div>
+  </div>`;
+}
+
+function runCheck(){
+  const flash=parseFloat(document.getElementById('c-flash').value);
+  const ibp=parseFloat(document.getElementById('c-ibp').value);
+  const fbp=parseFloat(document.getElementById('c-fbp').value);
+  const density=parseFloat(document.getElementById('c-density').value);
+  const visc=parseFloat(document.getElementById('c-visc').value);
+  const arom=parseFloat(document.getElementById('c-arom').value);
+  const sulph=parseFloat(document.getElementById('c-sulph').value);
+  const aniline=parseFloat(document.getElementById('c-aniline').value);
+  const app=document.getElementById('c-app').value||'通用';
+
+  document.getElementById('check-props').innerHTML=[
+    [isNaN(flash)?'—':flash+'°C','閃火點'],
+    [isNaN(ibp)?'—':ibp+'°C','初餾點'],
+    [isNaN(fbp)?'—':fbp+'°C','終餾點'],
+    [isNaN(density)?'—':density+' kg/m³','密度'],
+    [isNaN(visc)?'—':visc+' mm²/s','動黏度'],
+    [isNaN(arom)?'—':arom+'%','芳香烴'],
+    [isNaN(sulph)?'—':sulph+' ppm','硫含量'],
+    [isNaN(aniline)?'—':aniline+'°C','苯胺點'],
+  ].map(([v,l])=>propCell(v,l)).join('');
+
+  const criteria=[
+    {label:'環保等級：芳香烴 < 0.1%',ok:arom<0.1,warn:arom<0.5,na:isNaN(arom),
+     note:isNaN(arom)?'未提供':arom<0.1?'通過 — 符合環保溶劑標準':arom<0.5?'邊界值 — 請依應用確認':arom<1?'偏高 — 建議限制用途':'不通過 — 超過環保限制'},
+    {label:'超低硫：硫含量 < 3 ppm',ok:sulph<3,warn:sulph<10,na:isNaN(sulph),
+     note:isNaN(sulph)?'未提供':sulph<1?'優秀 — 超低硫等級 (<1 ppm)':sulph<3?'通過 — 低硫等級':sulph<10?'邊界值 — 請確認排放規定':'不通過 — 硫含量偏高'},
+    {label:'GHS 閃火點安全分級',ok:flash>=60,warn:flash>=23,na:isNaN(flash),
+     note:isNaN(flash)?'未提供':flash>=100?'Class III — 高閃火點，搬運最安全':flash>=60?'Class II — 安全等級，一般工業允許':flash>=23?'Class I — 可燃，需防爆儲存控制':flash>=0?'易燃 — 需嚴格管控':'高度易燃 — ADR/IATA 危險品管制'},
+    {label:'蒸餾範圍完整性',ok:!isNaN(ibp)&&!isNaN(fbp),warn:false,na:isNaN(ibp)||isNaN(fbp),
+     note:(!isNaN(ibp)&&!isNaN(fbp))?`蒸餾範圍 ${ibp}–${fbp}°C，跨距 ${fbp-ibp}°C`:'資料不完整 — 建議同時提供初餾點與終餾點'},
+    {label:'密度在石蠟烴合理範圍',ok:density>=670&&density<=830,warn:false,na:isNaN(density),
+     note:isNaN(density)?'未提供':density>=670&&density<=830?'在合成/石蠟烴正常範圍內 (670–830 kg/m³)':'超出典型石蠟烴範圍 — 請確認產品類型'},
+    {label:'黏度對應應用分類',ok:!isNaN(visc),warn:false,na:isNaN(visc),
+     note:isNaN(visc)?'未提供':visc<0.8?'極輕質 — 適合噴霧、電子清洗':visc<1.5?'輕質 — 適合農藥、油墨、金屬加工':visc<4?'中等 — 適合製程油、鑽井液':visc<15?'重質 — 適合潤滑添加劑、電纜填充':'極重 — 高溫特殊製程用'},
+    {label:'苯胺點（溶解力指標）',ok:aniline>=70&&aniline<=95,warn:false,na:isNaN(aniline),
+     note:isNaN(aniline)?'未提供，建議測試以評估對橡膠/樹脂的相容性':aniline<65?'低苯胺點 — 對橡膠溶脹性較強，需確認密封件相容性':aniline<=95?`苯胺點 ${aniline}°C — 在石蠟烴典型範圍內`:'高苯胺點 — 溶解力偏弱，但對橡膠相容性佳'},
+  ];
+
+  document.getElementById('check-criteria').innerHTML=criteria.map(c=>{
+    const cls=c.na?'dot-fail':c.ok?'dot-ok':c.warn?'dot-warn':'dot-fail';
+    return `<div class="crit-row"><span class="dot ${cls}"></span><span class="crit-label">${c.label}</span><span class="crit-note">${c.note}</span></div>`;
+  }).join('');
+
+  const keys=Object.keys(DB);
+  let scored=keys.map(k=>{
+    const p=DB[k];let s=0;
+    if(!isNaN(flash)&&p.flash!=null) s+=Math.abs(flash-p.flash)*0.5;
+    if(!isNaN(ibp)) s+=Math.abs(ibp-p.ibp)*0.3;
+    if(!isNaN(fbp)) s+=Math.abs(fbp-p.fbp)*0.3;
+    if(!isNaN(density)) s+=Math.abs(density-p.density)*0.05;
+    if(!isNaN(visc)) s+=Math.abs(visc-p.visc)*5;
+    if(!isNaN(arom)) s+=Math.abs(arom-p.arom)*20;
+    return {k,p,s};
+  }).sort((a,b)=>a.s-b.s);
+
+  const top3=scored.slice(0,3);
+  document.getElementById('check-match').innerHTML=top3.map(({p},i)=>{
+    const rank=['第一推薦','第二推薦','第三推薦'][i];
+    return `<div style="margin-bottom:4px"><span class="badge ${i===0?'b-ok':'b-gray'}">${rank}</span></div>${productDetailCard(p)}`;
+  }).join('');
+
+  window._lastCheckData={flash,ibp,fbp,density,visc,arom,sulph,app,best:top3[0].p};
+  document.getElementById('check-result').style.display='block';
+}
+
+function askCheck1(){
+  const d=window._lastCheckData||{};
+  sendPrompt(`來料規格：閃火點${d.flash||'未知'}°C，初餾點${d.ibp||'未知'}°C，密度${d.density||'未知'} kg/m³，芳香烴${d.arom||'未知'}%。在進行正式核准前，研發團隊還需要進行哪些追加測試？請列出測試項目、方法標準（如ASTM、IP）與判定基準。`);
+}
+function askCheck2(){
+  const d=window._lastCheckData||{};
+  sendPrompt(`針對閃火點${d.flash||'未知'}°C、芳香烴${d.arom||'未知'}%的碳氫溶劑，用於${d.app||'工業應用'}，請說明需要確認哪些台灣與國際法規符合性項目？包含勞工安全、環保排放、產品標示等。`);
+}
+function askCheck3(){
+  const d=window._lastCheckData||{};
+  const b=d.best||{};
+  sendPrompt(`來料與${b.name||'現有產品'}的規格差異評估：來料閃火點${d.flash||'未知'}°C vs ${b.name}閃火點${b.flash||'未知'}°C，黏度${d.visc||'未知'} vs ${b.visc||'未知'} mm²/s。這些差異對於${d.app||'目標應用'}的製程和性能有什麼實際影響？`);
+}
+
+function clearCheck(){
+  ['c-flash','c-ibp','c-fbp','c-density','c-visc','c-arom','c-sulph','c-aniline','c-app'].forEach(id=>{document.getElementById(id).value='';});
+  document.getElementById('check-result').style.display='none';
+}
+
+function runMatch(){
+  const ref=document.getElementById('m-ref').value;
+  const pri=document.getElementById('m-priority').value;
+  if(!ref){alert('請先選擇基準產品');return;}
+  const base=DB[ref];
+
+  document.getElementById('match-ref-props').innerHTML=[
+    [base.flash+'°C','閃火點'],
+    [base.ibp+'°C','初餾點'],
+    [base.fbp+'°C','終餾點'],
+    [base.density+' kg/m³','密度'],
+    [base.visc+' mm²/s','動黏度'],
+    [base.arom+'%','芳香烴'],
+    [base.sulph+' ppm','硫含量'],
+    [base.aniline?base.aniline+'°C':'—','苯胺點'],
+  ].map(([v,l])=>propCell(v,l)).join('');
+
+  document.getElementById('match-ref-detail').innerHTML=productDetailCard(base);
+
+  const others=Object.entries(DB).filter(([k])=>k!==ref).map(([k,p])=>{
+    let s=0;
+    s+=Math.abs(p.flash-base.flash)*(pri==='flash'?2.0:0.5);
+    s+=Math.abs(p.visc-base.visc)*(pri==='visc'?15:3);
+    s+=Math.abs(p.density-base.density)*(pri==='density'?0.15:0.02);
+    s+=Math.abs(p.ibp-base.ibp)*(pri==='boiling'?0.8:0.15);
+    s+=Math.abs(p.arom-base.arom)*(pri==='arom'?50:10);
+    const pct=Math.max(0,Math.round(100-s));
+    return {k,p,s,pct};
+  }).sort((a,b)=>a.s-b.s).slice(0,5);
+
+  document.getElementById('match-list').innerHTML=others.map(({p,pct},i)=>{
+    const fd=p.flash-base.flash;
+    const vd=(p.visc-base.visc).toFixed(2);
+    const dd=p.density-base.density;
+    const ad=(p.arom-base.arom).toFixed(3);
+    const cls=pct>70?'diff-ok':pct>40?'diff-warn':'diff-fail';
+    const bar=Math.min(100,pct);
+    return `<div class="match-row">
+      <div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+          <span class="badge ${LINE_BADGE[p.line]||'b-gray'}">#${i+1}</span>
+          <span class="match-name">${p.name}</span>
+          <span class="badge ${p.bio?'b-ok':'b-gray'}" style="font-size:10px">${p.bio?'可降解':'—'}</span>
+        </div>
+        <div class="match-detail">
+          閃火點 <span class="${cls}">${fd>=0?'+':''}${fd}°C</span> ·
+          黏度 <span class="${cls}">${vd>=0?'+':''}${vd}</span> ·
+          密度 <span class="${cls}">${dd>=0?'+':''}${dd} kg/m³</span> ·
+          芳香烴 <span class="${cls}">${ad>=0?'+':''}${ad}%</span>
+        </div>
+        <div class="match-detail" style="margin-top:2px">${p.apps}</div>
+      </div>
+      <div style="text-align:right;min-width:70px">
+        <div style="font-size:15px;font-weight:500;color:var(--color-text-primary)">${pct}%</div>
+        <div class="score-bar"><div class="score-fill" style="width:${bar}%"></div></div>
+        <div style="font-size:10px;color:var(--color-text-secondary);margin-top:2px">相似度</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const top=others[0].p;
+  document.getElementById('match-btns').innerHTML=`
+    <button onclick="sendPrompt('請詳細比較${base.name}與${top.name}在配方替代方面的可行性，包括性能差異、需要調整的配方比例，以及建議進行哪些實驗室驗證測試？')" style="font-size:12px">詢問：替代可行性評估 ↗</button>
+    <button onclick="sendPrompt('${base.name}與${top.name}以不同比例混合，可以達到哪些中間規格？請估算50:50、30:70、70:30混合比例下的閃火點與黏度。')" style="font-size:12px">詢問：混合比例估算 ↗</button>
+    <button onclick="sendPrompt('在${base.name}的現有供應鏈中，哪些情況下${top.name}可以作為直接替代品？有哪些技術風險需要評估？')" style="font-size:12px">詢問：供應鏈替代風險 ↗</button>
+  `;
+  document.getElementById('match-result').style.display='block';
+}
+
+function renderGap(){
+  const allP=[
+    {name:'Sarasol Light',flash:0,line:'Shell GTL'},{name:'Sarasol 40',flash:42,line:'Shell GTL'},
+    {name:'Sarasol 85',flash:89,line:'Shell GTL'},{name:'Sarasol 120',flash:122,line:'Shell GTL'},
+    {name:'Sarasol Heavy',flash:200,line:'Shell GTL'},
+    {name:'3310C',flash:-10,line:'Eidsol'},{name:'3380E',flash:5,line:'Eidsol'},
+    {name:'6510F',flash:26,line:'Eidsol'},{name:'7690G',flash:46,line:'Eidsol'},
+    {name:'8210H',flash:58.5,line:'Eidsol'},{name:'6610L',flash:64,line:'Eidsol'},{name:'7710M',flash:98,line:'Eidsol'},
+    {name:'Isopar C',flash:-2,line:'Isopar'},{name:'Isopar E',flash:7,line:'Isopar'},
+    {name:'Isopar G',flash:44,line:'Isopar'},{name:'Isopar H',flash:60,line:'Isopar'},
+    {name:'Isopar L',flash:66,line:'Isopar'},{name:'Isopar M',flash:97,line:'Isopar'},
+  ];
+  const c=document.getElementById('gap-chart');
+  const W=c.offsetWidth||640;
+  const minF=-15,maxF=215,range=maxF-minF;
+  const toX=f=>Math.round((f-minF)/range*(W-60)+30);
+  const rows={Shell:42,'Eidsol':26,'Isopar':10};
+  let svg=`<svg width="100%" viewBox="0 0 ${W} 100" style="overflow:visible">`;
+  svg+=`<line x1="30" y1="62" x2="${W-10}" y2="62" stroke="var(--color-border-secondary)" stroke-width="0.5"/>`;
+  [-10,0,23,60,100,150,200].forEach(f=>{
+    const x=toX(f);
+    svg+=`<line x1="${x}" y1="58" x2="${x}" y2="66" stroke="var(--color-border-secondary)" stroke-width="0.5"/>`;
+    svg+=`<text x="${x}" y="78" text-anchor="middle" style="font-size:9px;fill:var(--color-text-secondary)">${f}°C</text>`;
+  });
+  [[10,23,'10–23°C'],[70,87,'70–87°C'],[130,195,'130–195°C']].forEach(([a,b,lbl])=>{
+    const x1=toX(a),x2=toX(b);
+    svg+=`<rect x="${x1}" y="6" width="${x2-x1}" height="60" fill="#EF9F27" opacity="0.25" rx="2"/>`;
+    svg+=`<text x="${(x1+x2)/2}" y="5" text-anchor="middle" style="font-size:9px;fill:#854F0B">${lbl}</text>`;
+  });
+  allP.forEach(p=>{
+    const x=toX(p.flash);
+    const y=p.line==='Shell GTL'?46:p.line==='Eidsol'?32:18;
+    svg+=`<circle cx="${x}" cy="${y}" r="5" fill="${LINE_COLOR[p.line]}" opacity="0.85" title="${p.name}"/>`;
+  });
+  svg+=`<text x="18" y="49" text-anchor="middle" style="font-size:9px;fill:var(--color-text-secondary)">GTL</text>`;
+  svg+=`<text x="18" y="35" text-anchor="middle" style="font-size:9px;fill:var(--color-text-secondary)">Eids</text>`;
+  svg+=`<text x="18" y="21" text-anchor="middle" style="font-size:9px;fill:var(--color-text-secondary)">Isop</text>`;
+  svg+=`</svg>`;
+  c.innerHTML=svg;
+
+  document.getElementById('gap-list').innerHTML=[
+    {range:'閃火點 10–23°C',sev:'b-warn',title:'易燃區間未覆蓋',
+     detail:'三個系列均缺乏閃火點10–23°C的產品。此區間在氣溶膠配方、寒帶噴霧型清潔劑有特定需求。現有 Isopar C（−2°C）或 Eidsol 3380E（5°C）是邊界品，但仍有差距。',
+     products:['eidsol-3380e','isopar-e']},
+    {range:'閃火點 70–87°C',sev:'b-warn',title:'中安全區間缺口',
+     detail:'Eidsol 7710M（64°C）到 Sarasol 85（89°C）之間缺乏選擇。歐盟 CLP 化妝品乳劑和部分農藥配方需要閃火點約75–82°C的基礎溶劑。',
+     products:['eidsol-7710m','sarasol-85']},
+    {range:'閃火點 130–195°C',sev:'b-info',title:'高閃火點區間空白',
+     detail:'Sarasol 120（122°C）到 Sarasol Heavy（200°C）之間無產品。特殊潤滑基礎油、高溫橡膠製程油可能需要閃火點150–180°C的合成石蠟。',
+     products:['sarasol-120','sarasol-heavy']},
+    {range:'芳香烴 < 0.001%（超純淨）',sev:'b-info',title:'超低芳香烴等級缺口',
+     detail:'Isopar 系列可達 <0.001–0.002% 芳香烴。Eidsol 最低0.01%，GTL為0.1%。醫藥相鄰和電子級清洗應用若需<0.001%，目前 Shell GTL 及 Eidsol 均無法滿足。',
+     products:['eidsol-8210h','isopar-g']},
+  ].map(g=>`<div class="idea-card">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <span class="badge ${g.sev}">${g.range}</span>
+      <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">${g.title}</span>
+    </div>
+    <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:8px">${g.detail}</div>
+    <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">相鄰現有產品：</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${g.products.map(k=>`<span class="badge ${LINE_BADGE[DB[k].line]||'b-gray'}">${DB[k].name} (F:${DB[k].flash}°C)</span>`).join('')}</div>
+  </div>`).join('');
+}
+
+const BRAINSTORM={
+  agro:{
+    flash60:[
+      {title:'Sarasol 40 作為農藥乳化劑載體基礎油',tags:['b-info','b-ok','b-teal'],tagL:['Shell GTL','閃火點42°C','可生物降解'],
+       body:'閃火點>40°C符合多數農藥配方要求。芳香烴<0.1%對作物安全，超低硫<1ppm。與非離子界面活性劑相容性佳（苯胺點74.6°C）。建議對照Isopar G進行乳化穩定性和作物藥害測試。',products:['sarasol-40','isopar-g']},
+      {title:'Eidsol 7690G 油水乳化型農藥（EC劑型）',tags:['b-teal','b-warn'],tagL:['Eidsol','邊界閃火點46°C'],
+       body:'閃火點46°C，苯胺點84°C。中等黏度1.6 cSt適合噴霧施藥。蒸餾範圍170–190°C有助控制乾燥速率。建議與8210H（58.5°C）進行混合以提升閃火點至52°C左右，同時維持黏度需求。',products:['eidsol-7690g','eidsol-8210h']},
+      {title:'混合配方研究：7690G + 8210H',tags:['b-gray'],tagL:['研發混合'],
+       body:'50:50混合可得閃火點約52°C，黏度~1.7 cSt，符合大多數農藥安全搬運需求。兩者均可生物降解，硫含量<1ppm。建議進行HLB值測試以確認乳化劑選型。',products:['eidsol-7690g','eidsol-8210h']},
+    ],
+    bio:[
+      {title:'Shell GTL Sarasol 40 — 全可生物降解農藥載體',tags:['b-info','b-ok'],tagL:['Shell GTL','可生物降解'],
+       body:'GTL技術確保可生物降解（OECD 301標準）。芳香烴<0.1%、無硫，適合歐盟Ecolabel符合性農藥配方。建議確認REACH登記狀態及台灣農委會農藥用溶劑規定。',products:['sarasol-40']},
+    ],
+    arom:[
+      {title:'Eidsol 8210H 超低芳香烴農藥溶劑',tags:['b-teal','b-ok'],tagL:['Eidsol','芳香烴0.01%'],
+       body:'芳香烴0.01%為Eidsol系列最低等級之一，適合對芳香烴敏感的作物（如蔬菜、花卉）。閃火點58.5°C提供安全搬運空間。',products:['eidsol-8210h','eidsol-6610l']},
+    ],
+  },
+  cosmetics:{
+    flash60:[
+      {title:'Sarasol 85 作為護膚品潤膚劑/膚感調節劑',tags:['b-info','b-ok'],tagL:['Shell GTL','C12-C22','無味'],
+       body:'C12–C22合成石蠟，無味、無色。閃火點89°C符合化妝品製造安全規範。黏度2.7 mm²/s@40°C提供輕盈膚感，可替代礦物油於乳液、精華素配方。建議對照Isohexadecane進行膚感官感評估。',products:['sarasol-85']},
+      {title:'Sarasol 120 用於無水棒型配方',tags:['b-info','b-ok'],tagL:['Shell GTL','高閃火點'],
+       body:'閃火點122°C符合製造安全，傾點9°C適合考量棒型口紅/除臭棒的體系相容性。需評估與蠟組分的相容性及凝固點調節。',products:['sarasol-120']},
+    ],
+    high_flash:[
+      {title:'Sarasol 120 高溫製程化妝品基礎油',tags:['b-info','b-ok'],tagL:['Shell GTL','閃火點122°C'],
+       body:'初餾點254°C，製程穩定性佳。適用於睫毛膏、粉底液等高溫混合製程。需確認EC 1223/2009 INCI命名及安全評估報告（CPSR）。',products:['sarasol-120','sarasol-heavy']},
+    ],
+    arom:[
+      {title:'Eidsol 8210H 個人護理超低芳香烴基礎油',tags:['b-teal','b-ok'],tagL:['Eidsol','芳香烴0.01%'],
+       body:'芳香烴0.01%、硫<1ppm，適合敏感肌或嬰兒護膚品。閃火點58.5°C、黏度1.8 cSt可提供輕盈感。需與皮膚刺激性測試（HRIPT）配合驗證。',products:['eidsol-8210h']},
+    ],
+  },
+  metalworking:{
+    flash60:[
+      {title:'Eidsol 6610L 純切削液基礎油',tags:['b-teal','b-ok'],tagL:['Eidsol','閃火點64°C'],
+       body:'閃火點64°C+黏度2.1 cSt@25°C，適合精密加工。苯胺點81°C提供合理的極壓添加劑相容性。建議評估銅腐蝕性（ASTM D130）及橡膠密封件相容性。',products:['eidsol-6610l','eidsol-7690g']},
+      {title:'Sarasol 40 半合成切削液溶劑相',tags:['b-info','b-ok'],tagL:['Shell GTL','可生物降解'],
+       body:'密度740 kg/m³，黏度~1.0 mm²/s，可作為半合成金屬加工液的溶劑相。可生物降解符合TRGS 611要求，有助取得工廠環保認證。',products:['sarasol-40']},
+    ],
+  },
+  drilling:{
+    flash60:[
+      {title:'Sarasol 85 低毒性油基鑽井液基礎油',tags:['b-info','b-ok','b-teal'],tagL:['Shell GTL','可生物降解','水生毒性低'],
+       body:'C12–C22範圍，LL50>100 mg/L水生毒性低，可生物降解，符合OSPAR海上鑽井環保要求。可替代礦物油D80。建議與標準乳化劑體系進行相容性測試。',products:['sarasol-85']},
+      {title:'Eidsol 7710M 陸上鑽井液基礎油',tags:['b-teal','b-ok'],tagL:['Eidsol','閃火點98°C'],
+       body:'閃火點98°C，鑽台安全性高。初餾點205°C減少揮發性氣體。苯胺點87°C與標準OBM乳化劑相容性良好。可生物降解。',products:['eidsol-7710m','sarasol-85']},
+    ],
+  },
+  cleaning:{
+    arom:[
+      {title:'Eidsol 6510F 精密金屬/電子清洗',tags:['b-teal','b-warn'],tagL:['Eidsol','閃火點26°C'],
+       body:'初餾點130°C/終餾點165°C，揮發性受控，適合噴霧擦拭清洗。芳香烴<0.02%符合電子和醫療器材清洗要求。需注意閃火點26°C屬可燃品，操作場所需防爆。',products:['eidsol-6510f','eidsol-6610l']},
+      {title:'Sarasol 40 零件清洗槽溶劑（閃火點>40°C）',tags:['b-info','b-ok'],tagL:['Shell GTL','安全等級'],
+       body:'適合非水性零件清洗機。芳香烴<0.1%、硫<1ppm防止金屬變色。預計在溶解力上優於D40礦物溶劑精，建議進行KB值（Kauri-Butanol Value）比較測試。',products:['sarasol-40']},
+    ],
+  },
+  food:{
+    arom:[
+      {title:'Sarasol 120/Heavy 作為食品接觸白礦油替代品',tags:['b-info','b-warn'],tagL:['Shell GTL','需進一步認證'],
+       body:'GTL來源（非原油衍生）且芳香烴/硫超低，可能符合FDA 21 CFR 172.878或EU Reg 10/2011食品接觸認證路徑。需提交完整毒理學評估報告（Toxicological Dossier）及遷移測試（Migration Test）。',products:['sarasol-120','sarasol-heavy']},
+    ],
+  },
+  candle:{
+    bio:[
+      {title:'Sarasol 85 液體蠟燭/燈油',tags:['b-info','b-ok'],tagL:['Shell GTL','清潔燃燒'],
+       body:'TDS標示「清潔燃燒特性」，閃火點89°C符合EN 14059燈油安全要求，無味、可生物降解，支持天然/環保品牌定位。評估芯吸性能和燃燒時間。',products:['sarasol-85']},
+      {title:'Eidsol 7710M 高閃火點燈油',tags:['b-teal','b-ok'],tagL:['Eidsol','閃火點98°C'],
+       body:'閃火點98°C為消費品提供更高安全邊際。初餾點205°C燃燒速率受控。黏度3.85 cSt@25°C需評估芯吸效果，可能需搭配較小毛細管燈芯。',products:['eidsol-7710m']},
+    ],
+  },
+  printing:{
+    flash60:[
+      {title:'Eidsol 6610L 印刷油墨溶劑',tags:['b-teal','b-ok'],tagL:['Eidsol','閃火點64°C'],
+       body:'閃火點64°C符合印刷廠消防安全要求。蒸餾範圍182–204°C確保乾燥速率。苯胺點81°C與樹脂相容性佳。',products:['eidsol-6610l','eidsol-7710m']},
+    ],
+  },
+  adhesive:{
+    flash60:[
+      {title:'Eidsol 7690G / 8210H 膠黏劑配方溶劑',tags:['b-teal','b-warn'],tagL:['Eidsol','可生物降解'],
+       body:'中等黏度與合理苯胺點（81–84°C）確保對常用黏著劑樹脂的溶解力。蒸發速率適中，可調整開放時間（Open Time）。',products:['eidsol-7690g','eidsol-8210h']},
+    ],
+  },
+  rubber:{
+    flash60:[
+      {title:'Sarasol 120 高閃火點橡膠製程油',tags:['b-info','b-ok'],tagL:['Shell GTL','閃火點122°C'],
+       body:'高閃火點122°C適合橡膠混煉高溫製程。超低芳香烴有助符合REACH SVHC法規（多環芳烴限制）。',products:['sarasol-120']},
+      {title:'Eidsol 7710M 橡膠/聚合物加工助劑',tags:['b-teal','b-ok'],tagL:['Eidsol','閃火點98°C'],
+       body:'苯胺點87°C為系列中最高，意味對非極性橡膠（EPDM、SBR）溶脹影響最小，適合密封件或擠出型材加工。',products:['eidsol-7710m']},
+    ],
+  },
+};
+
+function runBrainstorm(){
+  const app=document.getElementById('bs-app').value;
+  const con=document.getElementById('bs-constraint').value;
+  const conMap={flash60:'flash60',bio:'bio',arom:'arom',visc:'flash60',flash100:'high_flash',cost:'flash60'};
+  const cKey=conMap[con]||'flash60';
+
+  let d=null;
+  if(BRAINSTORM[app]){d=BRAINSTORM[app][cKey]||BRAINSTORM[app][Object.keys(BRAINSTORM[app])[0]];}
+  if(!d){d=[{title:'建議：從產品規格表展開比較',tags:['b-gray'],tagL:['通用建議'],body:'請使用「等效替代查找」標籤，以閃火點和黏度為主要篩選條件，從三個系列中找出最接近的候選品，再送樣進行實際配方測試。',products:[]}];}
+
+  document.getElementById('brainstorm-cards').innerHTML=d.map(idea=>{
+    const prodCards=idea.products.map(k=>productDetailCard(DB[k])).join('');
+    return `<div class="idea-card">
+      <div class="idea-title">${idea.title}</div>
+      <div class="idea-body">${idea.body}</div>
+      <div class="idea-tags">${idea.tags.map((t,i)=>`<span class="badge ${t}">${idea.tagL[i]}</span>`).join('')}</div>
+      ${idea.products.length?'<div style="margin-top:10px">'+prodCards+'</div>':''}
+    </div>`;
+  }).join('');
+
+  const appLabel=document.getElementById('bs-app').options[document.getElementById('bs-app').selectedIndex].text;
+  const conLabel=document.getElementById('bs-constraint').options[document.getElementById('bs-constraint').selectedIndex].text;
+  document.getElementById('brainstorm-prompts').innerHTML=[
+    `針對${appLabel}應用，${conLabel}，請推薦最具體的實驗室測試計畫，包括需要測試的物化性質、方法標準和通過基準。`,
+    `比較Sarasol 40和Isopar G在${appLabel}中的性能差異，並說明哪些配方調整可以彌補差距？`,
+    `在${appLabel}中使用低芳香烴合成石蠟，有哪些台灣和歐盟的法規需要特別注意？`,
+    `請為${appLabel}新溶劑體系的導入，設計一份完整的研發驗證流程（從原料篩選到量產的各個階段）。`,
+  ].map(p=>`<button onclick="sendPrompt('${p.replace(/'/g,"\\'")}')" style="font-size:12px">${p.length>55?p.slice(0,53)+'…':p} ↗</button>`).join('');
+
+  document.getElementById('brainstorm-result').style.display='block';
+}
+
+renderGap();
+</script>
